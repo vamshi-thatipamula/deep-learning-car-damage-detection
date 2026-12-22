@@ -1,0 +1,144 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="architecture" name="Architecture">
+    <mxGraphModel dx="1622" dy="873" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="JfASlIj0pKcIwIyymcIQ-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="890" width="1410" x="20" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F4E79;strokeColor=#000000;fontSize=22;fontColor=#FFFFFF;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Car Damage Detection Architecture&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="500" x="470" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lane1" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F7F9FC;strokeColor=#9AA5B1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=14;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Training Pipeline&lt;/b&gt; (car_damage_detection.ipynb)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="190" width="1180" x="40" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="lane2" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F7F9FC;strokeColor=#9AA5B1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=14;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Local Deployment with Docker&lt;/b&gt; (Streamlit + FastAPI)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="300" width="1180" x="40" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="lane3" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F7F9FC;strokeColor=#9AA5B1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=14;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Live Deployment&lt;/b&gt; (Streamlit Community Cloud)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="200" width="1180" x="40" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="dockerbox" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#2496ED;strokeWidth=2;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontSize=12;fontColor=#2496ED;fontStyle=1;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;Docker container&lt;/font&gt;" vertex="1">
+          <mxGeometry height="250" width="950" x="250" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudbox" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#FF4B4B;strokeWidth=2;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontSize=12;fontColor=#FF4B4B;fontStyle=1;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;Streamlit Community Cloud&lt;/font&gt;" vertex="1">
+          <mxGeometry height="150" width="950" x="250" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="&lt;b&gt;Dataset&lt;/b&gt;&lt;br&gt;2,300 images&lt;br&gt;6 classes" vertex="1">
+          <mxGeometry height="100" width="190" x="70" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="&lt;b&gt;Data Preparation&lt;/b&gt;&lt;br&gt;Resize 224×224 · Normalise&lt;br&gt;Augmentation&lt;br&gt;70 / 15 / 15 split" vertex="1">
+          <mxGeometry height="100" width="190" x="300" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="&lt;b&gt;Model Training&lt;/b&gt;&lt;br&gt;CNN → EfficientNet-B0&lt;br&gt;→ ResNet-50 (fine-tuned)&lt;br&gt;+ Optuna tuning" vertex="1">
+          <mxGeometry height="100" width="190" x="530" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="&lt;b&gt;Evaluation&lt;/b&gt;&lt;br&gt;Best model: ResNet-50&lt;br&gt;Test accuracy: 81.45%" vertex="1">
+          <mxGeometry height="100" width="190" x="760" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="t5" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;" value="&lt;b&gt;Saved Model&lt;/b&gt;&lt;br&gt;(.pth)" vertex="1">
+          <mxGeometry height="100" width="190" x="990" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="et0" edge="1" parent="1" source="t1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="t2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et1" edge="1" parent="1" source="t2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="t3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et2" edge="1" parent="1" source="t3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="t4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et3" edge="1" parent="1" source="t4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="t5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="github" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#24292f;strokeColor=#24292f;fontColor=#ffffff;fontSize=14;" value="&lt;b&gt;GitHub&lt;/b&gt;&lt;br&gt;repository" vertex="1">
+          <mxGeometry height="60" width="150" x="1260" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="d_user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;" value="&lt;b&gt;User&lt;/b&gt;&lt;br&gt;(browser)" vertex="1">
+          <mxGeometry height="60" width="140" x="70" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="d_apps" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;" value="&lt;b&gt;Other Apps&lt;/b&gt;&lt;br&gt;(e.g. car rental app)" vertex="1">
+          <mxGeometry height="60" width="140" x="70" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="d_st" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" value="&lt;b&gt;Streamlit App&lt;/b&gt;&lt;br&gt;app.py" vertex="1">
+          <mxGeometry height="60" width="180" x="300" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="d_api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" value="&lt;b&gt;FastAPI Server&lt;/b&gt;&lt;br&gt;server.py · /predict" vertex="1">
+          <mxGeometry height="60" width="190" x="560" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="d_helper" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;" value="&lt;b&gt;model_helper.py&lt;/b&gt;&lt;br&gt;load model · predict" vertex="1">
+          <mxGeometry height="60" width="180" x="820" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="d_model" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;" value="&lt;b&gt;Saved Model&lt;/b&gt;&lt;br&gt;(.pth)" vertex="1">
+          <mxGeometry height="70" width="130" x="1050" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="d1a" edge="1" parent="1" source="d_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="d_st" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;photo&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d1b" edge="1" parent="1" source="d_st" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" target="d_user" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;result&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2a" edge="1" parent="1" source="d_st" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;" target="d_api" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;photo&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2b" edge="1" parent="1" source="d_api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=0.3;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" target="d_st" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;prediction&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d3a" edge="1" parent="1" source="d_apps" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" target="d_api" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;photo (POST /predict)&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d3b" edge="1" parent="1" source="d_api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=0.7;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" target="d_apps" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;JSON response&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4a" edge="1" parent="1" source="d_api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="d_helper" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4b" edge="1" parent="1" source="d_helper" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" target="d_api" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5" edge="1" parent="1" source="d_helper" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="d_model" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;" value="&lt;b&gt;User&lt;/b&gt;&lt;br&gt;(browser)" vertex="1">
+          <mxGeometry height="60" width="140" x="70" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="c_st" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" value="&lt;b&gt;Streamlit App&lt;/b&gt;&lt;br&gt;app.py" vertex="1">
+          <mxGeometry height="60" width="180" x="300" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="c_helper" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;" value="&lt;b&gt;model_helper.py&lt;/b&gt;&lt;br&gt;load model · predict" vertex="1">
+          <mxGeometry height="60" width="180" x="820" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="c_model" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;" value="&lt;b&gt;Saved Model&lt;/b&gt;&lt;br&gt;(.pth)" vertex="1">
+          <mxGeometry height="70" width="130" x="1050" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="c1a" edge="1" parent="1" source="c_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="c_st" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;photo&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1b" edge="1" parent="1" source="c_st" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" target="c_user" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;result&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2a" edge="1" parent="1" source="c_st" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="c_helper" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;predict(photo)&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c2b" edge="1" parent="1" source="c_helper" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" target="c_st" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;label + confidence&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" edge="1" parent="1" source="c_helper" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#555555;fontSize=10;fontColor=#555555;labelBackgroundColor=#F7F9FC;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c_model" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" edge="1" parent="1" source="t5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#b85450;fontSize=10;fontColor=#b85450;labelBackgroundColor=#F7F9FC;exitX=0.6;exitY=1;exitDx=0;exitDy=0;entryX=0.4;entryY=0;entryDx=0;entryDy=0;dashed=1;" target="d_model" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;copied into Docker image&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" edge="1" parent="1" source="t5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#b85450;fontSize=10;fontColor=#b85450;labelBackgroundColor=#F7F9FC;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;" target="github" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;git push&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" edge="1" parent="1" source="github" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#b85450;fontSize=10;fontColor=#b85450;labelBackgroundColor=#F7F9FC;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" target="c_model" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;deploy&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
