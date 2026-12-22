@@ -1,0 +1,10 @@
+dataset/
+sample_images/
+images/
+Scope_of_Work_SOW/
+*.ipynb
+.ipynb_checkpoints/
+__pycache__/
+.idea/
+.git/
+.DS_Store

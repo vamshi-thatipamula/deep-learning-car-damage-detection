@@ -1,0 +1,15 @@
+# Dataset and test photos
+dataset/
+sample_images/
+
+# Private course documents
+Scope_of_Work_SOW/
+
+# Helper notebook (kept private)
+select_test_samples.ipynb
+
+# System and editor files
+__pycache__/
+.ipynb_checkpoints/
+.idea/
+.DS_Store
